@@ -40,7 +40,7 @@ export function Footer({
                 font-bold
               "
             >
-              Digital Baniye
+              Digital Baniye CA Template
             </h3>
 
             {config.description && (

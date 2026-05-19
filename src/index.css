@@ -20,3 +20,13 @@ body {
 * {
   box-sizing: border-box;
 }
+
+@keyframes slowZoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.12);
+  }
+}

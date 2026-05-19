@@ -18,7 +18,7 @@ import { FadeIn } from "@/components/common/FadeIn";
 import { FloatingWhatsApp } from "@/components/common/FloatingWhatsApp";
 import { FloatingCallButton } from "@/components/common/FloatingCallButton";
 
-import { demoConfig } from "./config/demo.config";
+import { templateConfig } from "./config/template.config";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ServicesSection } from "./components/sections/ServicesSection";
 import { ContactSection } from "./components/sections/ContactSection";
@@ -35,6 +35,14 @@ import { SplitContentSection } from "@/components/sections/SplitContentSection";
 import { MediaGallerySection } from "@/components/sections/MediaGallerySection";
 import { EmbeddedMediaSection } from "@/components/sections/EmbeddedMediaSection";
 import { useAutoModal } from "@/hooks/useAutoModal";
+
+import { AuthorityStripSection } from "@/components/sections/AuthorityStripSection";
+
+import { PublicationsSection } from "@/components/sections/PublicationsSection";
+
+import { FAQSection } from "@/components/sections/FAQSection";
+
+import { CTASection } from "@/components/sections/CTASection";
 
 const navItems = [
   {
@@ -65,12 +73,12 @@ function App() {
   return (
     <>
       <SEO
-        title="Digital Baniye Engine"
-        description="Reusable website engine"
+        title="Digital Baniye CA Template"
+        description="Reusable website CA Template"
       />
 
       <Navbar
-        logo="Digital Baniye"
+        logo="CA Template"
         logoImage="logo.jpeg"
         items={navItems}
         onCtaClick={() =>
@@ -80,44 +88,67 @@ function App() {
 
       <main>
         <HeroSection
-          config={demoConfig.hero}
+          config={templateConfig.hero}
           onCTA={() => setOpen(true)}
         />
         <Section>          
           <StatsSection
-            items={demoConfig.stats}
+            items={templateConfig.stats}
+          />
+
+          <AuthorityStripSection
+            items={
+              templateConfig.authorityStrip
+            }
           />
 
           <SplitContentSection
-            config={demoConfig.about}
+            config={templateConfig.about}
           />
 
           <ServicesSection
             title="Our Services"
-            items={demoConfig.services}
+            items={templateConfig.services}
+          />
+
+          <PublicationsSection
+            items={
+              templateConfig.publications
+            }
           />
 
           <MediaGallerySection
             title="Gallery"
-            items={demoConfig.gallery}
+            items={templateConfig.gallery}
           />
 
           <EmbeddedMediaSection
             title="Featured Videos"
             items={
-              demoConfig.mediaEmbeds
+              templateConfig.mediaEmbeds
             }
           />
 
           <TestimonialsSection
             title="What Our Clients Say"
             items={
-              demoConfig.testimonials
+              templateConfig.testimonials
             }
           />
 
+          <FAQSection
+            items={templateConfig.faq}
+          />
+
+          <CTASection
+            title="Need Expert GST & Tax Guidance?"
+            description="Schedule a consultation with Arpit Haldia for professional GST, taxation and compliance advisory."
+            buttonLabel="Book Consultation"
+            onClick={() => setOpen(true)}
+          />
+
           <ContactSection
-            config={demoConfig.contact}
+            config={templateConfig.contact}
           />
           <Container>
             <FadeIn>
@@ -128,7 +159,7 @@ function App() {
                     font-bold
                   "
                 >
-                  Digital Baniye Engine
+                  Digital Baniye CA Template
                 </h1>
 
                 <p
@@ -167,7 +198,7 @@ function App() {
             </FadeIn>            
             </Container>            
         </Section>
-        <Footer config={demoConfig.footer} />
+        <Footer config={templateConfig.footer} />
       </main>
 
       <FloatingWhatsApp phone="919999999999" />

@@ -3,6 +3,8 @@ import {
   useState,
 } from "react";
 
+import { motion } from "framer-motion";
+
 import type {
   HeroConfig,
 } from "@/types/content.types";
@@ -52,7 +54,7 @@ export function HeroSection({
         overflow-hidden
         bg-black
         text-white
-        h-[80vh]
+        h-[75vh]
       "
     >
       {/* Background */}
@@ -77,6 +79,7 @@ export function HeroSection({
                 object-cover
                 transition-opacity
                 duration-1000
+                animate-[slowZoom_20s_ease-in-out_infinite_alternate]
                 ${
                   index === activeIndex
                     ? "opacity-40"
@@ -87,6 +90,17 @@ export function HeroSection({
           )
         )}
       </div>
+
+      <div
+        className="
+          absolute
+          inset-0
+          bg-linear-to-r
+          from-black/85
+          via-black/70
+          to-black/40
+        "
+      />
 
       {/* Overlay */}
       <div
@@ -99,67 +113,147 @@ export function HeroSection({
       />
 
       {/* Content */}
-      <div
-        className="
-          relative
-          z-20
-          flex
-          min-h-screen
-          items-center
-        "
+      <motion.div
+        initial={{
+          opacity: 0,
+          y: 40,
+        }}
+        animate={{
+          opacity: 1,
+          y: 0,
+        }}
+        transition={{
+          duration: 0.8,
+        }}
       >
-        <Container>
-          <div className="max-w-3xl">
-            {config.subtitle && (
-              <p
+        <div
+          className="
+            relative
+            z-20
+            flex
+            h-[75vh]
+            items-start
+            pt-20 md:pt-40
+          "
+        >
+          <Container>
+            <div className="max-w-3xl">
+              {config.subtitle && (
+                <p
+                  className="
+                    mb-4
+                    text-sm
+                    uppercase
+                    tracking-[0.2em]
+                    text-white/70
+                  "
+                >
+                  {config.subtitle}
+                </p>
+              )}
+              <div
                 className="
-                  mb-4
+                  mb-6
+                  inline-flex
+                  items-center
+                  rounded-full
+                  border
+                  border-white/20
+                  bg-white/10
+                  px-5
+                  py-2
                   text-sm
-                  uppercase
-                  tracking-[0.2em]
-                  text-white/70
+                  backdrop-blur-md
                 "
               >
-                {config.subtitle}
-              </p>
-            )}
-
-            <h1
-              className="
-                mb-6
-                text-5xl
-                font-bold
-                leading-tight
-                md:text-7xl
-              "
-            >
-              {config.title}
-            </h1>
-
-            {config.description && (
-              <p
+                Trusted GST & Tax Advisor
+              </div>
+              <h1
                 className="
                   mb-8
-                  max-w-2xl
-                  text-lg
-                  text-white/80
+                  max-w-4xl
+                  text-5xl
+                  font-bold
+                  leading-tight
+                  md:text-7xl
                 "
               >
-                {config.description}
-              </p>
-            )}
+                {config.title}
+              </h1>
 
-            {config.cta && (
-              <Button
-                size="lg"
-                onClick={onCTA}
-              >
-                {config.cta.label}
-              </Button>
-            )}
+              <div
+                className="
+                  mb-8
+                  h-1
+                  w-32
+                  rounded-full
+                  bg-(--color-accent)
+                "
+              />
+
+              {config.description && (
+                <p
+                  className="
+                    mb-8
+                    max-w-2xl
+                    text-lg
+                    text-white/80
+                  "
+                >
+                  {config.description}
+                </p>
+              )}
+
+              {config.cta && (
+                <div className="flex gap-4">
+                <Button
+                  size="lg"
+                  onClick={onCTA}
+                >
+                  {config.cta.label}
+                </Button>
+
+                <Button
+                  size="lg"
+                  variant="outline"
+                >
+                  View Expertise
+                </Button>
+              </div>
+              )}
+
+            </div>
+            
+          </Container>
+
+          <div
+            className="
+              absolute
+              bottom-10
+              right-10
+              hidden
+              rounded-3xl
+              border
+              border-slate-200
+              bg-white/80
+              p-8
+              text-slate-900
+              backdrop-blur-xl
+              lg:block
+              shadow-lg
+            "
+          >
+            <div className="text-4xl font-bold">
+              25+
+            </div>
+
+            <p className="mt-2 text-slate-600">
+              Years of Practice
+            </p>
           </div>
-        </Container>
-      </div>
+          
+        </div>
+      </motion.div>
     </section>
   );
 }

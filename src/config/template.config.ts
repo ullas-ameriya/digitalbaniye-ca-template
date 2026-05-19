@@ -9,9 +9,12 @@ import type {
   SplitContentConfig,
   GalleryItem,
   EmbeddedMediaItem,
+  AuthorityItem,
+  PublicationItem,
+  FAQItem,
 } from "@/types/content.types";
 
-interface DemoConfig {
+interface TemplateConfig {
   hero: HeroConfig;
 
   services: ServiceItem[];
@@ -29,12 +32,18 @@ interface DemoConfig {
   gallery: GalleryItem[];
 
   mediaEmbeds: EmbeddedMediaItem[];
+
+  authorityStrip: AuthorityItem[];
+
+  publications: PublicationItem[];
+
+  faq: FAQItem[];
 }
 
-export const demoConfig: DemoConfig = {
+export const templateConfig: TemplateConfig = {
   hero: {
     title:
-      "Professional Websites Engine",
+      "CA Website Template",
 
     subtitle:
       "Digital Baniye",
@@ -120,7 +129,7 @@ export const demoConfig: DemoConfig = {
     ],
 
     copyright:
-      "© 2026 Digital Baniye",
+      "© 2026 Digital Baniye CA Template. All rights reserved.",
   },
   stats: [
     {
@@ -142,7 +151,7 @@ export const demoConfig: DemoConfig = {
   ],
   about: {
     title:
-      "About Digital Baniye Engine",
+      "About Digital Baniye CA Template",
 
     description:
       "A scalable reusable infrastructure for building premium professional websites across industries.",
@@ -180,6 +189,76 @@ export const demoConfig: DemoConfig = {
 
       embedUrl:
         "https://www.youtube.com/embed/tgbNymZ7vqY",
+    },
+  ],
+
+  authorityStrip: [
+    {name: "FCA"},
+    {name: "CS" },
+    {name: "CWA"},
+    {name: "LL.B." },
+    {name: "Ph.D." },
+    {name: "DISA(ICAI)" },
+    {name: "DIRM" },
+  ],
+
+  publications: [
+    {
+      title: "GST Made Easy",
+
+      subtitle:
+        "Taxmann Publication",
+
+      image:
+        "https://images.unsplash.com/photo-1521587760476-6c12a4b040da",
+    },
+
+    {
+      title:
+        "GST Law and Practice",
+
+      subtitle:
+        "Taxmann Publication",
+
+      image:
+        "https://images.unsplash.com/photo-1512820790803-83ca734da794",
+    },
+
+    {
+      title:
+        "How to Reply to Notices on ITC in GST",
+
+      subtitle:
+        "Professional GST Reference",
+
+      image:
+        "https://images.unsplash.com/photo-1516979187457-637abb4f9353",
+    },
+  ],
+
+  faq: [
+    {
+      question:
+        "Do you handle GST litigation matters?",
+
+      answer:
+        "Yes. We provide expert representation and litigation support for GST-related matters including notices, appeals and tribunal representation.",
+    },
+
+    {
+      question:
+        "Do you provide advisory services for businesses?",
+
+      answer:
+        "Yes. We assist businesses with compliance strategy, tax planning and corporate advisory.",
+    },
+
+    {
+      question:
+        "Can consultations be scheduled online?",
+
+      answer:
+        "Yes. Consultations can be scheduled both online and offline.",
     },
   ],
 };

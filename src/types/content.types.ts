@@ -95,3 +95,23 @@ export interface EmbeddedMediaItem {
 
   embedUrl: string;
 }
+
+export interface PublicationItem {
+  title: string;
+
+  subtitle?: string;
+
+  image: string;
+
+  href?: string;
+}
+
+export interface FAQItem {
+  question: string;
+
+  answer: string;
+}
+
+export interface AuthorityItem {
+  name: string;
+}

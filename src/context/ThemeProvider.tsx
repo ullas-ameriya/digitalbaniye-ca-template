@@ -4,14 +4,14 @@ import {
 
 import type { PropsWithChildren } from "react";
 
-import { defaultTheme } from "@/config/theme.config";
+import { caPremiumTheme } from "@/themes/ca-premium.theme";
 
 import { ThemeContext } from "./theme-context";
 
 export function ThemeProvider({
   children,
 }: PropsWithChildren) {
-  const theme = defaultTheme;
+  const theme = caPremiumTheme;
 
   useEffect(() => {
     const root = document.documentElement;
