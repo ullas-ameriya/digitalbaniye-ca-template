@@ -4,6 +4,7 @@ import type {
 
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
+import { SectionHeading } from "@/components/common/SectionHeading";
 
 interface EmbeddedMediaSectionProps {
   title: string;
@@ -18,15 +19,12 @@ export function EmbeddedMediaSection({
   return (
     <Section>
       <Container>
-        <h2
-          className="
-            mb-12
-            text-4xl
-            font-bold
-          "
-        >
-          {title}
-        </h2>
+        <SectionHeading
+          eyebrow="Video Insights"
+          title={title}
+          description="Featured talks and explainers on GST, taxation and business compliance."
+          align="left"
+        />
 
         <div
           className="

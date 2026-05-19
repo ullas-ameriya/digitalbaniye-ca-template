@@ -133,11 +133,12 @@ export function HeroSection({
             flex
             h-[75vh]
             items-start
-            pt-20 md:pt-40
+            pt-24
+            md:pt-36
           "
         >
           <Container>
-            <div className="max-w-3xl">
+            <div className="max-w-3xl lg:max-w-4xl">
               {config.subtitle && (
                 <p
                   className="
@@ -172,9 +173,9 @@ export function HeroSection({
                 className="
                   mb-8
                   max-w-4xl
-                  text-5xl
+                  text-4xl
                   font-bold
-                  leading-tight
+                  leading-[1.1]
                   md:text-7xl
                 "
               >
@@ -197,7 +198,8 @@ export function HeroSection({
                     mb-8
                     max-w-2xl
                     text-lg
-                    text-white/80
+                    text-white/85
+                    md:text-xl
                   "
                 >
                   {config.description}
@@ -232,15 +234,16 @@ export function HeroSection({
               bottom-10
               right-10
               hidden
+              z-30
               rounded-3xl
               border
-              border-slate-200
-              bg-white/80
+              border-white/50
+              bg-white/88
               p-8
               text-slate-900
               backdrop-blur-xl
               lg:block
-              shadow-lg
+              shadow-xl
             "
           >
             <div className="text-4xl font-bold">

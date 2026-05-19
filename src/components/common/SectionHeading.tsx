@@ -48,14 +48,18 @@ export function SectionHeading({
 
       {description && (
         <p
-          className="
-            mx-auto
+          className={`
             mt-5
             max-w-3xl
             text-lg
             leading-8
             text-(--color-muted)
-          "
+            ${
+              align === "center"
+                ? "mx-auto"
+                : ""
+            }
+          `}
         >
           {description}
         </p>

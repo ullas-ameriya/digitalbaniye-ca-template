@@ -18,8 +18,8 @@ export function Section({
     <section
       className={cn(
         `
-          py-20
-          md:py-28
+          py-16
+          md:py-24
         `,
         className
       )}

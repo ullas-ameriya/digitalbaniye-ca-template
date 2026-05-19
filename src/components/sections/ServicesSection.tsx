@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/Card";
 
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
+import { SectionHeading } from "@/components/common/SectionHeading";
 
 interface ServicesSectionProps {
   title: string;
@@ -19,16 +20,12 @@ export function ServicesSection({
   return (
     <Section>
       <Container>
-        <div className="mb-14">
-          <h2
-            className="
-              text-4xl
-              font-bold
-            "
-          >
-            {title}
-          </h2>
-        </div>
+        <SectionHeading
+          eyebrow="Expertise"
+          title={title}
+          description="Comprehensive GST, taxation and business compliance support tailored for growing enterprises."
+          align="left"
+        />
 
         <div
           className="

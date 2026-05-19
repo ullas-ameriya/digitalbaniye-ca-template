@@ -110,9 +110,11 @@ export function Navbar({
                   href={item.href}
                   className="
                     text-sm
-                    font-medium
-                    transition-opacity
-                    hover:opacity-70
+                    font-semibold
+                    tracking-[0.02em]
+                    text-(--color-muted)
+                    transition-colors
+                    hover:text-(--color-primary)
                   "
                 >
                   {item.label}

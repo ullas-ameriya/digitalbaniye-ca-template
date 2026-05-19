@@ -20,6 +20,21 @@ export function StatsSection({
       "
     >
       <Container>
+        <div className="mb-10 text-center">
+          <p
+            className="
+              mb-3
+              text-sm
+              font-semibold
+              uppercase
+              tracking-[0.2em]
+              text-(--color-accent)
+            "
+          >
+            Track Record
+          </p>
+        </div>
+
         <div
           className="
             grid

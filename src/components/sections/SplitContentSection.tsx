@@ -4,6 +4,7 @@ import type {
 
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
+import { SectionHeading } from "@/components/common/SectionHeading";
 
 interface SplitContentSectionProps {
   config: SplitContentConfig;
@@ -29,25 +30,12 @@ export function SplitContentSection({
           `}
         >
           <div>
-            <h2
-              className="
-                mb-6
-                text-4xl
-                font-bold
-              "
-            >
-              {config.title}
-            </h2>
-
-            <p
-              className="
-                text-lg
-                leading-relaxed
-                text-(--color-muted)
-              "
-            >
-              {config.description}
-            </p>
+            <SectionHeading
+              eyebrow="About Us"
+              title={config.title}
+              description={config.description}
+              align="left"
+            />
           </div>
 
           <div>

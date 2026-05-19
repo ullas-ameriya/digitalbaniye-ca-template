@@ -4,6 +4,7 @@ import type {
 
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
+import { SectionHeading } from "@/components/common/SectionHeading";
 
 interface MediaGallerySectionProps {
   title: string;
@@ -18,15 +19,12 @@ export function MediaGallerySection({
   return (
     <Section>
       <Container>
-        <h2
-          className="
-            mb-12
-            text-4xl
-            font-bold
-          "
-        >
-          {title}
-        </h2>
+        <SectionHeading
+          eyebrow="Gallery"
+          title={title}
+          description="Snapshots from seminars, workshops and client-focused initiatives."
+          align="left"
+        />
 
         <div
           className="

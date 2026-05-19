@@ -10,6 +10,7 @@ import { Card } from "@/components/ui/Card";
 
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
+import { SectionHeading } from "@/components/common/SectionHeading";
 
 interface ContactSectionProps {
   config: ContactConfig;
@@ -29,28 +30,13 @@ export function ContactSection({
           "
         >
           <div>
-            <h2
-              className="
-                mb-6
-                text-4xl
-                font-bold
-              "
-            >
-              {config.title}
-            </h2>
+            <SectionHeading
+              title={config.title}
+              description={config.description}
+              align="left"
+            />
 
-            {config.description && (
-              <p
-                className="
-                  mb-8
-                  text-(--color-muted)
-                "
-              >
-                {config.description}
-              </p>
-            )}
-
-            <div className="space-y-4">
+            <div className="space-y-4 text-[1.02rem]">
               {config.phone && (
                 <p>
                   <strong>

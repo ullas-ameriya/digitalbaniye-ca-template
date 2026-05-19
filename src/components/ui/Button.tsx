@@ -42,10 +42,16 @@ export function Button({
           items-center
           justify-center
           rounded-md
-          font-medium
+          font-semibold
+          tracking-[0.01em]
           transition-all
-          duration-300
+          duration-200
           cursor-pointer
+          focus-visible:outline-none
+          focus-visible:ring-2
+          focus-visible:ring-(--color-accent)
+          focus-visible:ring-offset-2
+          focus-visible:ring-offset-white
         `,
 
         // variants
@@ -53,14 +59,18 @@ export function Button({
           `
             bg-(--color-primary)
             text-white
-            hover:opacity-90
+            shadow-[0_10px_20px_rgba(15,23,42,0.16)]
+            hover:-translate-y-0.5
+            hover:opacity-95
           `,
 
         variant === "secondary" &&
           `
             bg-(--color-accent)
             text-black
-            hover:opacity-90
+            shadow-[0_10px_20px_rgba(212,175,55,0.28)]
+            hover:-translate-y-0.5
+            hover:opacity-95
           `,
 
         variant === "outline" &&
@@ -69,6 +79,7 @@ export function Button({
             border-(--color-border)
             bg-white
             text-(--color-text)
+            hover:border-(--color-primary)
             hover:bg-(--color-surface)
           `,
 

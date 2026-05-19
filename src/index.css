@@ -4,6 +4,9 @@
   font-family: var(--font-body);
   color: var(--color-text);
   background-color: var(--color-background);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 html {
@@ -15,10 +18,34 @@ body {
   min-width: 320px;
   background: var(--color-background);
   color: var(--color-text);
+  line-height: 1.6;
 }
 
 * {
   box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+p {
+  line-height: 1.75;
+}
+
+::selection {
+  background: color-mix(
+    in srgb,
+    var(--color-accent) 32%,
+    white
+  );
+  color: var(--color-primary);
 }
 
 @keyframes slowZoom {
@@ -28,5 +55,16 @@ body {
 
   to {
     transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

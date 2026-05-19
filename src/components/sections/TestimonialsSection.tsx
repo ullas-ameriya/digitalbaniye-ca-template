@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/Card";
 
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
+import { SectionHeading } from "@/components/common/SectionHeading";
 
 interface TestimonialsSectionProps {
   title: string;
@@ -23,16 +24,12 @@ export function TestimonialsSection({
       "
     >
       <Container>
-        <div className="mb-14">
-          <h2
-            className="
-              text-4xl
-              font-bold
-            "
-          >
-            {title}
-          </h2>
-        </div>
+        <SectionHeading
+          eyebrow="Client Trust"
+          title={title}
+          description="Feedback from businesses and founders we support across taxation, advisory and compliance."
+          align="left"
+        />
 
         <div
           className="
